@@ -1,0 +1,12 @@
+[general]
+# debug=5, info=4, warning=3, error=2, fatal=1, panic=0
+log_level=2
+
+[packet_multiplexer]
+bind="0.0.0.0:1700"
+[[packet_multiplexer.backend]]
+host="chirpstack-gateway-bridge:1700"
+gateway_ids = ["xxxx"]
+[[packet_multiplexer.backend]]
+host="eu1.cloud.thethings.network:1700"
+gateway_ids = ["xxxx"]

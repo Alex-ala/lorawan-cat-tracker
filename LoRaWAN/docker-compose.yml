@@ -1,0 +1,45 @@
+version: "3"
+networks:
+  mqtt:
+  postgres:
+  nginx:
+  redis:
+  chirpstack:
+
+services:
+  chirpstack:
+    image: chirpstack/chirpstack:4
+    command: -c /etc/chirpstack
+    user: "1000"
+    volumes:
+      - data/chirpstack/:/etc/chirpstack
+      - data/chirpstack/devices:/opt/lorawan-devices
+    networks:
+      mqtt:
+      postgres:
+      redis:
+      nginx:
+    ports:
+      - 8015:8080
+      - 8016:9000
+  chirpstack-gateway-bridge:
+      image: chirpstack/chirpstack-gateway-bridge:4
+      restart: unless-stopped
+      user: "1000"
+      networks:
+        mqtt:
+        chirpstack:
+      volumes:
+        - data/gateway-bridge:/etc/chirpstack-gateway-bridge
+  chirpstack-multiplexer:
+    build:
+      context: https://github.com/brocaar/chirpstack-packet-multiplexer.git
+    #image: chirpstack-packet-multiplexer:latest
+    restart: unless-stopped
+    user: "1000"
+    networks:
+      chirpstack:
+    volumes:
+      - data/packet-multiplexer/chirpstack-packet-multiplexer.toml:/etc/chirpstack-packet-multiplexer/chirpstack-packet-multiplexer.toml:ro
+    ports:
+      - 8017:1700/udp

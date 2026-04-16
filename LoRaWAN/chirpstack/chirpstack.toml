@@ -1,0 +1,30 @@
+# See https://www.chirpstack.io/network-server/install/config/ for a full
+# configuration example and documentation.
+#
+# This file is for the EU868 band. See the examples/ folder for more
+# configuration examples.
+
+[postgresql]
+dsn="postgres://chirpstack:password@postgres/chirpstack4?sslmode=disable"
+
+[redis]
+servers=["redis://redis:6379"]
+
+[network]
+net_id="000000"
+enabled_regions=["eu868"]
+
+[api]
+bind="0.0.0.0:8080"
+secret="password"
+
+[integration]
+enabled=["mqtt"]
+[integration.mqtt]
+server="ssl://mqtt:1883"
+tls_cert="/etc/chirpstack/client.crt"
+tls_key="/etc/chirpstack/client.key"
+ca_cert="/etc/chirpstack/ca.crt"
+
+[monitoring]
+bind="0.0.0.0:9000"
